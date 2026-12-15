@@ -25,7 +25,7 @@ class AppPanelProvider extends PanelProvider
     {
         return $panel
             ->default()
-            ->id('')
+            ->id('app')
             ->path('')
             ->login()
             ->loginRouteSlug('signin')
