@@ -1,7 +1,7 @@
 <?php
 
-use App\Providers\AppServiceProvider;
-
 return [
-    AppServiceProvider::class,
+    App\Providers\AppServiceProvider::class,
+    App\Providers\Filament\AppPanelProvider::class,
+    App\Providers\Filament\SuperadminPanelProvider::class,
 ];
