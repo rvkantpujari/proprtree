@@ -26,13 +26,14 @@ class SuperadminPanelProvider extends PanelProvider
         return $panel
             ->id('superadmin')
             ->path('superadmin')
+            ->brandName('Propr🌴ree Super Admin')
             ->login()
             ->loginRouteSlug('signin')
             ->registration()
             ->registrationRouteSlug('signup')
             ->passwordReset()
             ->colors([
-                'primary' => Color::Green,
+                'primary' => Color::Purple,
                 'secondary' => Color::Gray,
             ])
             ->maxContentWidth(Width::Full)
