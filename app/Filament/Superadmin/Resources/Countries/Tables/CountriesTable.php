@@ -6,6 +6,7 @@ use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use JeffersonGoncalves\FilamentExportAction\Enums\ExportFormat;
 use Filament\Actions\ForceDeleteAction;
 use Filament\Actions\ForceDeleteBulkAction;
 use Filament\Actions\RestoreAction;
@@ -15,6 +16,8 @@ use Filament\Notifications\Notification;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\TrashedFilter;
 use Filament\Tables\Table;
+use JeffersonGoncalves\FilamentExportAction\Actions\FilamentExportBulkAction;
+use JeffersonGoncalves\FilamentExportAction\Actions\FilamentExportHeaderAction;
 
 class CountriesTable
 {
@@ -90,6 +93,32 @@ class CountriesTable
                     ForceDeleteBulkAction::make()->slideOver(),
                     RestoreBulkAction::make()->slideOver(),
                 ]),
+            ])
+            ->headerActions([
+                FilamentExportHeaderAction::make('export')
+                    ->formats([
+                        ExportFormat::Csv,
+                        ExportFormat::Xlsx,
+                        ExportFormat::Pdf,
+                    ])
+                    ->defaultFormat(ExportFormat::Csv)
+                    ->withFilters()
+                    ->withSearch()
+                    ->withSort()
+                    ->snappy()
+                    ->disableAdditionalColumns()
+                    ->extraViewData(['companyName' => 'Propr🌴ree']),
+            ])
+            ->bulkActions([
+                FilamentExportBulkAction::make('export')
+                    ->formats([
+                        ExportFormat::Csv,
+                        ExportFormat::Xlsx,
+                        ExportFormat::Pdf,
+                    ])
+                    ->defaultFormat(ExportFormat::Csv)
+                    ->disableAdditionalColumns()
+                    ->extraViewData(['companyName' => 'Propr🌴ree']),
             ]);
     }
 }
