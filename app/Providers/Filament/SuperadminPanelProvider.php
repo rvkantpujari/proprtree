@@ -2,6 +2,7 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Widgets\UsersGeoMapSuperAdminWidget;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -29,8 +30,6 @@ class SuperadminPanelProvider extends PanelProvider
             ->brandName('Propr🌴ree Super Admin')
             ->login()
             ->loginRouteSlug('signin')
-            ->registration()
-            ->registrationRouteSlug('signup')
             ->passwordReset()
             ->colors([
                 'primary' => Color::Purple,
@@ -45,6 +44,7 @@ class SuperadminPanelProvider extends PanelProvider
             ->discoverWidgets(in: app_path('Filament/Superadmin/Widgets'), for: 'App\Filament\Superadmin\Widgets')
             ->widgets([
                 AccountWidget::class,
+                UsersGeoMapSuperAdminWidget::class,
             ])
             ->middleware([
                 DisableBladeIconComponents::class,

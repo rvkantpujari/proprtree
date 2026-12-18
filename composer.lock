@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "d34f36cd246dcf223fdea3602fd3ccfc",
+    "content-hash": "a01288b65b5456891fa475d6d3634616",
     "packages": [
         {
             "name": "anourvalar/eloquent-serialize",
@@ -2414,6 +2414,75 @@
                 }
             ],
             "time": "2026-08-24T17:13:02+00:00"
+        },
+        {
+            "name": "infinityxtech/filament-world-map-widget",
+            "version": "v5.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/zpm-packages/filament-world-map-widget.git",
+                "reference": "da046f1aa0ad8789f82d10a3d5961854f6fc97c9"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/zpm-packages/filament-world-map-widget/zipball/da046f1aa0ad8789f82d10a3d5961854f6fc97c9",
+                "reference": "da046f1aa0ad8789f82d10a3d5961854f6fc97c9",
+                "shasum": ""
+            },
+            "require": {
+                "filament/filament": "^5.0",
+                "php": "^8.3",
+                "spatie/laravel-package-tools": "^1.15.0"
+            },
+            "require-dev": {
+                "nunomaduro/collision": "^8.9",
+                "orchestra/testbench": "^11.0",
+                "pestphp/pest": "^4.0",
+                "pestphp/pest-plugin-arch": "^4.0",
+                "pestphp/pest-plugin-laravel": "^4.0"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "InfinityXTech\\FilamentWorldMapWidget\\FilamentWorldMapWidgetServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "InfinityXTech\\FilamentWorldMapWidget\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "InfinityX Tech",
+                    "email": "developer@infinity-x.tech",
+                    "role": "Developer"
+                }
+            ],
+            "description": "World map stats widget",
+            "homepage": "https://github.com/infinityxtech/filament-world-map-widget",
+            "keywords": [
+                "InfinityXTech",
+                "filament-world-map-widget",
+                "laravel"
+            ],
+            "support": {
+                "issues": "https://github.com/infinityxtech/filament-world-map-widget/issues",
+                "source": "https://github.com/infinityxtech/filament-world-map-widget"
+            },
+            "funding": [
+                {
+                    "url": "https://github.com/InfinityXTech",
+                    "type": "github"
+                }
+            ],
+            "time": "2026-04-30T13:19:19+00:00"
         },
         {
             "name": "jeffersongoncalves/filament-action-export",
