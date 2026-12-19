@@ -17,4 +17,9 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class Country extends Model
 {
     use SoftDeletes;
+
+    public function properties()
+    {
+        return $this->hasMany(Property::class, 'country_id', 'id');
+    }
 }
