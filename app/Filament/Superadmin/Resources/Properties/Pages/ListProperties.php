@@ -16,9 +16,7 @@ class ListProperties extends ListRecords
     {
         return [
             CreateAction::make()
-                ->label('Add Property')
-                ->modalHeading('Add Property')
-                ->slideOver(),
+                ->label('Add Property'),
         ];
     }
 }

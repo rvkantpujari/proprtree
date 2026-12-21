@@ -32,7 +32,8 @@ class PropertiesTable
                 TextColumn::make('property_display_name')
                     ->label('Display Name')
                     ->searchable()
-                    ->sortable(),
+                    ->sortable()
+                    ->toggleable(),
                 TextColumn::make('city')
                     ->label('City')
                     ->searchable()
@@ -79,17 +80,7 @@ class PropertiesTable
                     ->modalHeading('View Property'),
                 EditAction::make()
                     ->slideOver()
-                    ->modalHeading('Edit Property')
-                    ->before(function (EditAction $action, $record) {
-                        if (! $record->isDirty()) {
-                            Notification::make()
-                                ->title('No changes found')
-                                ->warning()
-                                ->send();
-
-                            $action->halt();
-                        }
-                    }),
+                    ->modalHeading('Edit Property'),
                 DeleteAction::make()->slideOver(),
                 RestoreAction::make()->slideOver(),
                 ForceDeleteAction::make()->slideOver(),
@@ -109,6 +100,7 @@ class PropertiesTable
                         ExportFormat::Pdf,
                     ])
                     ->defaultFormat(ExportFormat::Csv)
+                    ->slideOver()
                     ->withFilters()
                     ->withSearch()
                     ->withSort()
@@ -123,6 +115,7 @@ class PropertiesTable
                         ExportFormat::Xlsx,
                         ExportFormat::Pdf,
                     ])
+                    ->slideOver()
                     ->defaultFormat(ExportFormat::Csv)
                     ->disableAdditionalColumns()
                     ->extraViewData(['companyName' => 'Propr🌴ree']),

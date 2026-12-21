@@ -21,10 +21,14 @@ class PropertyForm
                     ->label('Property Name')
                     ->required()
                     ->live(debounce: 500)
-                    ->afterStateUpdated(function ($state, callable $set, callable $get) {
+                    ->afterStateUpdated(function (
+                        $state,
+                        Set $set,
+                        callable $get
+                    ) {
                         $randomSlugKey = $get('random_slug_key');
 
-                        if (filled($randomSlugKey)) {
+                        if (filled($state) && filled($randomSlugKey)) {
                             $set(
                                 'property_slug',
                                 Str::slug($state) . '-' . $randomSlugKey
@@ -42,14 +46,16 @@ class PropertyForm
                     ->dehydrated()
                     ->required()
                     ->maxLength(255)
+                    ->copyable(copyMessage: 'Copied!', copyMessageDuration: 1500)
                     ->columns(1),
                 TextInput::make('random_slug_key')
-                    ->label('Random Slug Key')
+                    ->label('Property Slug Key')
                     ->disabled()
                     ->dehydrated()
                     ->required(),
                 TextInput::make('total_units')
                     ->label('Total Units')
+                    ->required()
                     ->columns(1),
                 TextInput::make('street')
                     ->label('Street')
@@ -60,6 +66,7 @@ class PropertyForm
                     ->columns(1),
                 TextInput::make('city')
                     ->label('City')
+                    ->required()
                     ->columns(1),
                 TextInput::make('state')
                     ->label('State')
@@ -71,8 +78,11 @@ class PropertyForm
                     ->preload()
                     ->live()
                     ->disabledOn('edit')
-                    ->afterStateUpdated(function (Set $set, $state) {
-
+                    ->hintIcon(
+                        'heroicon-m-question-mark-circle',
+                        tooltip: 'Country cannot be changed.'
+                    )
+                    ->afterStateUpdated(function (Set $set, $state, callable $get) {
                         if (blank($state)) {
                             return;
                         }
@@ -84,6 +94,13 @@ class PropertyForm
                         );
 
                         $set('random_slug_key', $key);
+
+                        if (filled($get('property_name'))) {
+                            $set(
+                                'property_slug',
+                                Str::slug($get('property_name')) . '-' . $key
+                            );
+                        }
                     })
                     ->required(),
                 RichEditor::make('description')
