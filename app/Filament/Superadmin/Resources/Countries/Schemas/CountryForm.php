@@ -21,11 +21,12 @@ class CountryForm
                     ->label('Country Code')
                     ->unique()
                     ->required()
-                    ->maxLength(255)
+                    ->maxLength(3)
                     ->columns(1),
                 TextInput::make('country_phone_code')
                     ->label('Phone Code')
                     ->required()
+                    ->maxLength(5)
                     ->columns(1),
                 TextInput::make('country_currency_symbol')
                     ->label('Currency Symbol')
