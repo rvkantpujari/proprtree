@@ -3,11 +3,11 @@
 namespace App\Filament\Superadmin\Resources\Properties;
 
 use App\Filament\Superadmin\Resources\Properties\Pages\ListProperties;
-use App\Filament\SuperAdmin\Resources\Properties\RelationManagers\UnitsRelationManager;
+use App\Filament\Superadmin\Resources\Properties\RelationManagers\UnitsRelationManager;
 use App\Filament\Superadmin\Resources\Properties\Schemas\PropertyForm;
 use App\Filament\Superadmin\Resources\Properties\Tables\PropertiesTable;
-use App\Filament\Superadmin\Resources\Proprties\Pages\CreateProprty;
-use App\Filament\Superadmin\Resources\Proprties\Pages\EditProprty;
+use App\Filament\Superadmin\Resources\Properties\Pages\CreateProperty;
+use App\Filament\Superadmin\Resources\Properties\Pages\EditProperty;
 use App\Models\Property;
 use BackedEnum;
 use Filament\Resources\Resource;
@@ -46,8 +46,8 @@ class PropertyResource extends Resource
     {
         return [
             'index' => ListProperties::route('/'),
-            'create' => CreateProprty::route('/create'),
-            'edit' => EditProprty::route('/{record}/edit'),
+            'create' => CreateProperty::route('/create'),
+            'edit' => EditProperty::route('/{record}/edit'),
         ];
     }
 

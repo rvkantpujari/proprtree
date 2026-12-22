@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Filament\Superadmin\Resources\Proprties\Pages;
+namespace App\Filament\Superadmin\Resources\Properties\Pages;
 
 use App\Filament\Superadmin\Resources\Properties\PropertyResource;
 use Filament\Actions\DeleteAction;
@@ -8,7 +8,7 @@ use Filament\Actions\ForceDeleteAction;
 use Filament\Actions\RestoreAction;
 use Filament\Resources\Pages\EditRecord;
 
-class EditProprty extends EditRecord
+class EditProperty extends EditRecord
 {
     protected static string $resource = PropertyResource::class;
 

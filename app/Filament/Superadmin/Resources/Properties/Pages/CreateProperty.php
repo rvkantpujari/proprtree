@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Filament\Superadmin\Resources\Proprties\Pages;
+namespace App\Filament\Superadmin\Resources\Properties\Pages;
 
 use App\Filament\Superadmin\Resources\Properties\PropertyResource;
 use Filament\Resources\Pages\CreateRecord;
 
-class CreateProprty extends CreateRecord
+class CreateProperty extends CreateRecord
 {
     protected static string $resource = PropertyResource::class;
 
